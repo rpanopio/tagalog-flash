@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tagalog Flash</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Philippine flag color stripe at the top -->
+  <div class="flag-stripe">
+    <div class="flag-blue"></div>
+    <div class="flag-red"></div>
+    <div class="flag-yellow">★</div>
+  </div>
+
+  <header>
+    <h1>🇵🇭 Tagalog Flash</h1>
+    <p class="subtitle">Learn Tagalog one word at a time</p>
+  </header>
+
+  <main>
+
+    <!-- Category selector -->
+    <div class="categories" id="categories">
+      <button class="cat-btn active" data-category="all">All</button>
+      <button class="cat-btn" data-category="greetings">Greetings</button>
+      <button class="cat-btn" data-category="food">Food & Drink</button>
+      <button class="cat-btn" data-category="numbers">Numbers</button>
+      <button class="cat-btn" data-category="family">Family</button>
+      <button class="cat-btn" data-category="actions">Actions</button>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="progress-container">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <!-- Card counter + score -->
+    <div class="stats-row">
+      <p class="counter" id="counter">Card 1 of 30</p>
+      <p class="score" id="score">✅ 0 &nbsp; ❌ 0</p>
+    </div>
+
+    <!-- The flashcard — click to flip -->
+    <div class="card-scene">
+      <div class="card" id="card">
+        <div class="card-face card-front">
+          <p class="card-label">Tagalog</p>
+          <p class="card-word" id="tagalog-word">kumain</p>
+          <p class="card-hint">Click to reveal</p>
+        </div>
+        <div class="card-face card-back">
+          <p class="card-label">English</p>
+          <p class="card-word" id="english-word">to eat</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Got it / Missed it — shown only after flipping -->
+    <div class="score-buttons" id="score-buttons">
+      <button class="btn btn-got" id="got-btn">✅ Got it</button>
+      <button class="btn btn-missed" id="missed-btn">❌ Missed it</button>
+    </div>
+
+    <!-- Navigation buttons -->
+    <div class="controls">
+      <button class="btn btn-secondary" id="prev-btn">← Prev</button>
+      <button class="btn btn-shuffle" id="shuffle-btn">🔀 Shuffle</button>
+      <button class="btn btn-primary" id="next-btn">Next →</button>
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

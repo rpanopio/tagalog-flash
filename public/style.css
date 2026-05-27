@@ -1,0 +1,336 @@
+/* ── Reset & Base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #0B1628;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 48px;
+  color: #F0E6C8;
+}
+
+/* ── Philippine Flag Stripe ── */
+.flag-stripe {
+  width: 100%;
+  display: flex;
+  height: 10px;
+  position: relative;
+}
+
+.flag-blue {
+  flex: 1;
+  background: #0038A8; /* Philippine flag blue */
+}
+
+.flag-red {
+  flex: 1;
+  background: #CE1126; /* Philippine flag red */
+}
+
+/* Gold sun star accent in the middle */
+.flag-yellow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: #FCD116;
+  font-size: 1.1rem;
+  line-height: 1;
+  filter: drop-shadow(0 0 4px rgba(252,209,22,0.8));
+}
+
+/* ── Header ── */
+header {
+  text-align: center;
+  padding: 28px 16px 8px;
+  width: 100%;
+}
+
+header h1 {
+  font-size: 2.2rem;
+  color: #F5C518;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 12px rgba(245,197,24,0.35);
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: #A89060;
+  margin-top: 6px;
+  letter-spacing: 0.5px;
+}
+
+/* ── Main layout ── */
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 500px;
+  padding: 0 16px;
+}
+
+/* ── Category Selector ── */
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  width: 100%;
+}
+
+.cat-btn {
+  background: #162040;
+  color: #A89060;
+  border: 1.5px solid #2A3A60;
+  border-radius: 50px;
+  padding: 7px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cat-btn:hover {
+  border-color: #F5C518;
+  color: #F5C518;
+}
+
+.cat-btn.active {
+  background: #F5C518;
+  color: #0B1628;
+  border-color: #F5C518;
+}
+
+/* ── Progress Bar ── */
+.progress-container {
+  width: 100%;
+  height: 6px;
+  background: #162040;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #F5C518, #FFD700);
+  border-radius: 10px;
+  transition: width 0.4s ease;
+  width: 0%;
+}
+
+/* ── Stats Row (counter + score) ── */
+.stats-row {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  align-items: center;
+}
+
+.counter {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #A89060;
+}
+
+.score {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #A89060;
+  letter-spacing: 0.5px;
+}
+
+/* ── Flashcard ── */
+.card-scene {
+  width: 100%;
+  height: 240px;
+  perspective: 1200px;
+  cursor: pointer;
+}
+
+.card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+  border-radius: 20px;
+}
+
+.card.flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 32px;
+}
+
+/* Front — deep navy with gold border glow */
+.card-front {
+  background: linear-gradient(145deg, #162040, #1E2E55);
+  border: 1.5px solid #2A3D6E;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(245,197,24,0.08);
+  color: #F0E6C8;
+}
+
+/* Back — rich gold gradient */
+.card-back {
+  background: linear-gradient(145deg, #C8960C, #F5C518);
+  color: #0B1628;
+  transform: rotateY(180deg);
+  box-shadow: 0 8px 32px rgba(245,197,24,0.25);
+}
+
+.card-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.card-word {
+  font-size: 2.4rem;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.card-front .card-word {
+  color: #F5C518;
+}
+
+.card-back .card-word {
+  color: #0B1628;
+}
+
+.card-hint {
+  font-size: 0.8rem;
+  opacity: 0.45;
+  margin-top: 4px;
+}
+
+/* ── Score Buttons (hidden until card is flipped) ── */
+.score-buttons {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.score-buttons.visible {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.btn-got {
+  flex: 1;
+  background: #14532D;
+  color: #86EFAC;
+  border: 1.5px solid #166534;
+  border-radius: 50px;
+  padding: 12px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn-got:hover  { background: #166534; }
+.btn-got:active { transform: scale(0.96); }
+
+.btn-missed {
+  flex: 1;
+  background: #450A0A;
+  color: #FCA5A5;
+  border: 1.5px solid #7F1D1D;
+  border-radius: 50px;
+  padding: 12px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn-missed:hover  { background: #7F1D1D; }
+.btn-missed:active { transform: scale(0.96); }
+
+/* ── Navigation Controls ── */
+.controls {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.btn {
+  border: none;
+  border-radius: 50px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 13px 20px;
+  transition: transform 0.1s, background 0.2s;
+}
+
+.btn:active { transform: scale(0.96); }
+
+.btn-primary {
+  background: #F5C518;
+  color: #0B1628;
+  flex: 1;
+  box-shadow: 0 4px 16px rgba(245,197,24,0.3);
+}
+
+.btn-primary:hover { background: #FFD740; }
+
+.btn-secondary {
+  background: #162040;
+  color: #A89060;
+  flex: 1;
+  border: 1.5px solid #2A3A60;
+}
+
+.btn-secondary:hover {
+  border-color: #F5C518;
+  color: #F5C518;
+}
+
+.btn-shuffle {
+  background: #1E1040;
+  color: #C084FC;
+  border: 1.5px solid #4C1D95;
+  flex: 1;
+}
+
+.btn-shuffle:hover {
+  background: #2D1060;
+  border-color: #7C3AED;
+}
+
+/* ── Responsive ── */
+@media (max-width: 400px) {
+  header h1   { font-size: 1.7rem; }
+  .card-word  { font-size: 1.9rem; }
+  .btn        { padding: 11px 12px; font-size: 0.82rem; }
+  .cat-btn    { padding: 6px 12px; font-size: 0.78rem; }
+}
